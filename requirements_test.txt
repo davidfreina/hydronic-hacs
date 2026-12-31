@@ -5,3 +5,5 @@ pymodbus==3.13.1
 tmodbus==0.6.2
 aiousbwatcher==1.1.2
 serialx==1.11.0
+# The version Home Assistant 2026.10.1 pins; 10.x breaks its test harness.
+habluetooth==7.1.2
