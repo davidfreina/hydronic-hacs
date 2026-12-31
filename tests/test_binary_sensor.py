@@ -65,7 +65,7 @@ async def test_valve_malfunction_bits(hass: HomeAssistant) -> None:
     assert hass.states.get(reverse).state == STATE_ON
     assert hass.states.get(watchdog).state == STATE_ON
     assert hass.states.get("binary_sensor.valve_freeze_warning").state == STATE_OFF
-    no_pressure = "binary_sensor.valve_no_differential_pressure"
+    no_pressure = "binary_sensor.valve_no_differential_pressure_detected"
     assert hass.states.get(no_pressure).state == STATE_ON
 
 
