@@ -58,12 +58,15 @@ async def test_valve_malfunction_bits(hass: HomeAssistant) -> None:
     watchdog = "binary_sensor.valve_bus_watchdog_triggered"
     assert hass.states.get(reverse).state == STATE_OFF
 
-    unit.holding[157] = int32_words(0x0000_8008)
+    # Low word first, like every 32-bit value of the valve.
+    unit.holding[157] = [0x8008, 0x0001]
     await entry.runtime_data.readings.async_refresh()
     await hass.async_block_till_done()
     assert hass.states.get(reverse).state == STATE_ON
     assert hass.states.get(watchdog).state == STATE_ON
     assert hass.states.get("binary_sensor.valve_freeze_warning").state == STATE_OFF
+    no_pressure = "binary_sensor.valve_no_differential_pressure"
+    assert hass.states.get(no_pressure).state == STATE_ON
 
 
 @pytest.mark.parametrize(

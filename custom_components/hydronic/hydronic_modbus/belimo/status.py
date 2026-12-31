@@ -11,8 +11,8 @@ from .enums import DeltaTLimitation, DeltaTManagerStatus, Malfunction
 class Status(HydronicComponent):
     """What the valve reports about itself."""
 
-    malfunction = flags(157, Malfunction, count=2)
-    """Malfunction and service bits, high word first (firmware 4.2)."""
+    malfunction = flags(157, Malfunction, count=2, word_order="little")
+    """Malfunction and service bits, low word first (firmware 4.2)."""
     delta_t_manager_status = enum(180, DeltaTManagerStatus)
     """What the Delta T manager is doing."""
 
